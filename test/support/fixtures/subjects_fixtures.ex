@@ -4,7 +4,7 @@ defmodule SubjectManager.SubjectsFixtures do
   """
 
   @doc """
-  Generate a raffle.
+  Generate a subject.
   """
   def subject_fixture(attrs \\ %{}) do
     {:ok, subject} =

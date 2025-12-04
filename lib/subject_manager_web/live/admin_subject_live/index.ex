@@ -40,13 +40,13 @@ defmodule SubjectManagerWeb.AdminSubjectLive.Index do
         <:col :let={{_dom_id, subject}} label="Position">
           <.badge status={subject.position} />
         </:col>
-        <:action :let={{_dom_id, raffle}}>
-          <.link navigate={~p"/admin/subjects/#{raffle}/edit"}>
+        <:action :let={{_dom_id, subject}}>
+          <.link navigate={~p"/admin/subjects/#{subject}/edit"}>
             Edit
           </.link>
         </:action>
-        <:action :let={{dom_id, raffle}}>
-          <.link phx-click={delete_and_hide(dom_id, raffle)} data-confirm="Are you sure?">
+        <:action :let={{dom_id, subject}}>
+          <.link phx-click={delete_and_hide(dom_id, subject)} data-confirm="Are you sure?">
             Delete
           </.link>
         </:action>
