@@ -1,5 +1,4 @@
 defmodule SubjectManagerWeb.SubjectLive.Show do
-  alias SubjectManager.Subjects
   use SubjectManagerWeb, :live_view
 
   alias SubjectManager.Subjects

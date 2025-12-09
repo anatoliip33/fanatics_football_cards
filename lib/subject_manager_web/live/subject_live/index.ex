@@ -2,7 +2,6 @@ defmodule SubjectManagerWeb.SubjectLive.Index do
   use SubjectManagerWeb, :live_view
 
   alias SubjectManager.Subjects
-  import SubjectManagerWeb.CustomComponents
 
   def mount(_params, _session, socket) do
     {:ok, socket}
