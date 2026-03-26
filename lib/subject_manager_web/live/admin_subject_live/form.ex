@@ -121,15 +121,17 @@ defmodule SubjectManagerWeb.AdminSubjectLive.Form do
       consume_uploaded_entries(socket, :image, fn %{path: path}, entry ->
         dest = Path.join(uploads_dir, "#{entry.client_name}")
 
-        File.cp!(path, dest)
+        dest_new = dest <> "#{Ecto.UUID.generate()}"
 
-        {:ok, ~p"/uploads/#{Path.basename(dest)}"}
+        File.cp!(path, dest_new)
+
+        {:ok, ~p"/uploads/#{Path.basename(dest_new)}"}
       end)
 
     subject_params =
       case uploaded_files do
         [path] ->
-          Map.put(subject_params, "image_path", path)
+          Map.put(subject_params, "image_path", path <> "#{Ecto.UUID.generate}")
 
         _ ->
           subject_params

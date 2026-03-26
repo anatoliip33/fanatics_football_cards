@@ -12,10 +12,22 @@ defmodule SubjectManagerWeb.SubjectLive.Index do
       Subjects.subscribe()
     end
 
+    page = (params["page"] || "1") |> String.to_integer()
+    offset = (page - 1) * 3
+
+    params =
+      params
+      |> IO.inspect()
+      |> Map.delete("page")
+
+    subjects_count = Subjects.subjects_count(params)
+
     socket =
       socket
-      |> stream(:subjects, Subjects.filter_subjects(params), reset: true)
+      |> stream(:subjects, Subjects.filter_subjects(params, offset), reset: true)
       |> assign(:form, to_form(params))
+      |> assign(:params, params |> Map.put(:page, page))
+      |> assign(:subjects_count, subjects_count)
 
     {:noreply, socket}
   end
@@ -30,6 +42,20 @@ defmodule SubjectManagerWeb.SubjectLive.Index do
         </div>
         <.subject :for={{dom_id, subject} <- @streams.subjects} subject={subject} dom_id={dom_id} />
       </div>
+      <pagination>
+        <.link
+          :if={@params.page > 1}
+          patch={~p"/subjects?#{%{@params | page: @params.page - 1}}"}
+        >
+          Previous
+        </.link>
+        <.link
+          :if={more_pages?(@params.page, @subjects_count)}
+          patch={~p"/subjects?#{%{@params | page: @params.page + 1}}"}
+        >
+          Next
+        </.link>
+      </pagination>
     </div>
     """
   end
@@ -111,5 +137,9 @@ defmodule SubjectManagerWeb.SubjectLive.Index do
 
   def handle_info({:subject_deleted, subject}, socket) do
     {:noreply, stream_delete(socket, :subjects, subject)}
+  end
+
+  defp more_pages?(page, subject_count) do
+    "#{page}" |> String.to_integer() |> Kernel.*(3) < subject_count
   end
 end

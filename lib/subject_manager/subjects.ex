@@ -30,12 +30,21 @@ defmodule SubjectManager.Subjects do
       iex> filter_subjects(%{"position" => "Professor", "q" => "bio"})
       [%Subject{...}, ...]
   """
-  def filter_subjects(params) do
+  def filter_subjects(params, offset) do
     Subject
     |> with_position(params["position"])
     |> search_by(params["q"])
     |> sort(params["sort_by"])
+    |> offset(^offset)
+    |> limit(3)
     |> Repo.all()
+  end
+
+  def subjects_count(params) do
+    Subject
+    |> with_position(params["position"])
+    |> search_by(params["q"])
+    |> Repo.aggregate(:count, :id)
   end
 
   def create_subject(attrs \\ %{}) do
